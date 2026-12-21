@@ -13,7 +13,7 @@ ok(count($f) >= 30, 'found ' . count($f) . ' editable fields');
 ok($f['banner_on']['value'] === false, 'announcement banner hidden by default');
 ok($f['faqs']['type'] === 'list' && count($f['faqs']['value']) === 4, '4 FAQ items read');
 ok($f['services']['type'] === 'list' && count($f['services']['value']) === 4, '4 service items read');
-ok($f['hours']['value'][1]['days'] === 'Sunday', 'hours list read');
+ok($f['hours']['value'][0]['days'] === 'Monday – Friday', 'hours list read');
 ok($f['hero_photo']['value']['src'] === 'assets/img/shop.webp', 'hero picture read');
 ok(isset($f['main']) && $f['main']['type'] === 'blocks', 'content-blocks zone present');
 ok(strpos($f['phone']['value']['href'], 'tel:+1705') === 0, 'phone link read');

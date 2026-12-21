@@ -8,7 +8,7 @@ Static site + PHP contact form + Boost CMS client editor. Built by Muskoka Digit
 ## Verified facts used
 - 299 Atherley Rd, Orillia, ON L3V 1N7 · (705) 259-2101 · Google: 5.0 from 12 reviews (Google Business Profile checked Dec 2026)
 - Services from prowrenchers.ca: oil changes/maintenance, brake service, diagnostics, engine repairs, foreign & domestic makes.
-- Quote-only (no prices shown). Hours shown as "Call to confirm" + Sunday closed because Google currently shows only holiday hours for Thu–Sat. **Confirm regular hours with the owner and update them in /admin/.**
+- Quote-only (no prices shown). Hours (confirmed by Muskoka Digital Boost, Dec 2026): Mon–Fri 8 AM–5 PM, Sat & Sun closed. Editable in /admin/.
 - Social media: none found for this business (Dec 2026). Do not link "Pro Wrenching" (unrelated US channel).
 - Reviews: Shawn G. (full text) and Amaan C. (excerpt, labelled) quoted verbatim from Google.
 
