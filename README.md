@@ -1,0 +1,33 @@
+# Pro Wrenchers Auto Care — website
+
+Static site + PHP contact form + Boost CMS client editor. Built by Muskoka Digital Boost.
+
+- Staging (GitHub Pages, form disabled with a "please call" notice): https://muskoka-boost.github.io/pro-wrenchers/
+- Production: cPanel (PHP required for `contact.php` and `/admin/`)
+
+## Verified facts used
+- 299 Atherley Rd, Orillia, ON L3V 1N7 · (705) 259-2101 · Google: 5.0 from 12 reviews (Google Business Profile checked Dec 2026)
+- Services from prowrenchers.ca: oil changes/maintenance, brake service, diagnostics, engine repairs, foreign & domestic makes.
+- Quote-only (no prices shown). Hours shown as "Call to confirm" + Sunday closed because Google currently shows only holiday hours for Thu–Sat. **Confirm regular hours with the owner and update them in /admin/.**
+- Social media: none found for this business (Dec 2026). Do not link "Pro Wrenching" (unrelated US channel).
+- Reviews: Shawn G. (full text) and Amaan C. (excerpt, labelled) quoted verbatim from Google.
+
+## Photo credits
+- Logo: client's existing logo (prowrenchers.ca).
+- `shop.webp`, `service.webp`: Unsplash (photo-1625047509168-a7026f36de04, photo-1698998882494-57c3e043f340), free under the Unsplash License. Labelled on-page as illustrative. Replace with real shop photos when available.
+
+## Go-live checklist (cPanel)
+1. **Remove** `<meta name="robots" content="noindex,nofollow">` from `index.html` (staging only).
+2. Copy `config.sample.php` → `config.php`; set `MAIL_TO` (owner's inbox) and `MAIL_FROM` (a real mailbox on the cPanel account). Until set, the form honestly returns "unavailable, please call".
+3. Create the `MAIL_FROM` mailbox in cPanel → Email Accounts; check SPF/DKIM in Email Deliverability.
+4. `admin/config.php`: fresh `setup_key` (`python -c "import secrets;print(secrets.token_urlsafe(24))"`). Never commit it.
+5. Upload, extract, confirm the `.htaccess` files exist (root, `admin/`, `admin/data/`, `admin/lib/`).
+6. AutoSSL, then visit `/admin/` and create the client login with the setup key. Confirm `https://<domain>/admin/data/user.php` returns nothing.
+7. Send a test enquiry; check Junk.
+8. After launch, client edits live only on the server — download the live `index.html` before pushing any future update.
+
+## Tests
+- `python tools/test_contact.py --php <php.exe>` — 17 backend tests (local SMTP sink, never real mail).
+- `php tools/cms_engine_check.php` — CMS read/write round-trip for this page.
+- `bash ../boost-cms/tests/http_test.sh http://127.0.0.1:8123/admin/ <copy> <key>` — 22 CMS security tests (run on a throwaway copy).
+- `python tools/qa_shots.py <url> docs/qa` — device-emulated screenshots + overflow check at 360–1440px.

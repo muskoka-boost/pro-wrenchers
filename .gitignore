@@ -1,0 +1,10 @@
+/config.php
+/admin/config.php
+/admin/data/*
+!/admin/data/.htaccess
+!/admin/data/index.html
+/uploads/
+/asset-sheet.jpg
+/docs/qa/
+/tools/contact-sink-capture.json
+/docs/

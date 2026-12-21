@@ -1,0 +1,68 @@
+<!--
+  Boost CMS starter content blocks.
+  Each <template data-cms-block="name"> is one block type the client can add to any
+  zone (<div class="cmsb-zone" data-cms-blocks="main">). Fields inside use the normal
+  data-cms attributes. To restyle a block for one site, copy its <template> into that
+  site's page (same name) and change the markup/classes: the page's version wins.
+  Styles: blocks/cms-blocks.css (copy into the site and link it).
+-->
+
+<template data-cms-block="promo" data-cms-label="Sale / promotion" data-cms-help="A highlighted card for a sale or limited-time offer.">
+  <div class="cmsb cmsb-promo">
+    <span class="cmsb-badge" data-cms="badge" data-cms-label="Badge" data-cms-help="Short, e.g. Limited time, Holiday sale">Limited time</span>
+    <h3 class="cmsb-title" data-cms="title" data-cms-label="Headline">Holiday sale: 20% off</h3>
+    <p class="cmsb-text" data-cms="text" data-cms-type="rich" data-cms-label="Details">Describe the offer and when it ends.</p>
+    <a class="cmsb-btn" data-cms-link="button" data-cms-label="Button" href="#contact">Book now</a>
+  </div>
+</template>
+
+<template data-cms-block="promo-image" data-cms-label="Sale / promotion with photo" data-cms-help="Promotion card with a photo beside it.">
+  <div class="cmsb cmsb-promo cmsb-split">
+    <div class="cmsb-copy">
+      <span class="cmsb-badge" data-cms="badge" data-cms-label="Badge">Limited time</span>
+      <h3 class="cmsb-title" data-cms="title" data-cms-label="Headline">Holiday sale: 20% off</h3>
+      <p class="cmsb-text" data-cms="text" data-cms-type="rich" data-cms-label="Details">Describe the offer and when it ends.</p>
+      <a class="cmsb-btn" data-cms-link="button" data-cms-label="Button" href="#contact">Book now</a>
+    </div>
+    <img class="cmsb-img" data-cms-img="photo" data-cms-label="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23d9dee5'/%3E%3Ctext x='400' y='312' font-family='sans-serif' font-size='40' text-anchor='middle' fill='%23687585'%3EChoose a photo%3C/text%3E%3C/svg%3E" alt="" loading="lazy">
+  </div>
+</template>
+
+<template data-cms-block="notice" data-cms-label="Notice / announcement" data-cms-help="A slim strip for news like holiday hours or closures.">
+  <div class="cmsb cmsb-notice">
+    <p class="cmsb-text" data-cms="text" data-cms-type="rich" data-cms-label="Message">We're closed December 24 to 26. Happy holidays!</p>
+  </div>
+</template>
+
+<template data-cms-block="text" data-cms-label="Text section" data-cms-help="A heading and a few paragraphs.">
+  <div class="cmsb cmsb-plain">
+    <h3 class="cmsb-title" data-cms="title" data-cms-label="Heading">Heading</h3>
+    <div class="cmsb-text" data-cms="text" data-cms-type="rich" data-cms-label="Text">Write a few sentences here.</div>
+  </div>
+</template>
+
+<template data-cms-block="text-image" data-cms-label="Text with photo" data-cms-help="Heading, text and a photo side by side.">
+  <div class="cmsb cmsb-plain cmsb-split">
+    <div class="cmsb-copy">
+      <h3 class="cmsb-title" data-cms="title" data-cms-label="Heading">Heading</h3>
+      <div class="cmsb-text" data-cms="text" data-cms-type="rich" data-cms-label="Text">Write a few sentences here.</div>
+    </div>
+    <img class="cmsb-img" data-cms-img="photo" data-cms-label="Photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23d9dee5'/%3E%3Ctext x='400' y='312' font-family='sans-serif' font-size='40' text-anchor='middle' fill='%23687585'%3EChoose a photo%3C/text%3E%3C/svg%3E" alt="" loading="lazy">
+  </div>
+</template>
+
+<template data-cms-block="cta" data-cms-label="Call to action" data-cms-help="A short line and a big button.">
+  <div class="cmsb cmsb-cta">
+    <h3 class="cmsb-title" data-cms="title" data-cms-label="Headline">Ready to book?</h3>
+    <p class="cmsb-text" data-cms="text" data-cms-label="Short line">Call today for a free quote.</p>
+    <a class="cmsb-btn" data-cms-link="button" data-cms-label="Button" href="#contact">Get a quote</a>
+  </div>
+</template>
+
+<template data-cms-block="photos" data-cms-label="Row of 3 photos" data-cms-help="Show off recent work.">
+  <div class="cmsb cmsb-photos">
+    <img class="cmsb-img" data-cms-img="photo1" data-cms-label="Photo 1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23d9dee5'/%3E%3Ctext x='400' y='312' font-family='sans-serif' font-size='40' text-anchor='middle' fill='%23687585'%3EChoose a photo%3C/text%3E%3C/svg%3E" alt="" loading="lazy">
+    <img class="cmsb-img" data-cms-img="photo2" data-cms-label="Photo 2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23d9dee5'/%3E%3Ctext x='400' y='312' font-family='sans-serif' font-size='40' text-anchor='middle' fill='%23687585'%3EChoose a photo%3C/text%3E%3C/svg%3E" alt="" loading="lazy">
+    <img class="cmsb-img" data-cms-img="photo3" data-cms-label="Photo 3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23d9dee5'/%3E%3Ctext x='400' y='312' font-family='sans-serif' font-size='40' text-anchor='middle' fill='%23687585'%3EChoose a photo%3C/text%3E%3C/svg%3E" alt="" loading="lazy">
+  </div>
+</template>
