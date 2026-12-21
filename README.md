@@ -13,8 +13,12 @@ Static site + PHP contact form + Boost CMS client editor. Built by Muskoka Digit
 - Reviews: Shawn G. (full text) and Amaan C. (excerpt, labelled) quoted verbatim from Google.
 
 ## Photo credits
-- Logo: client's existing logo (prowrenchers.ca).
-- `shop.webp`, `service.webp`: Unsplash (photo-1625047509168-a7026f36de04, photo-1698998882494-57c3e043f340), free under the Unsplash License. Labelled on-page as illustrative. Replace with real shop photos when available.
+- Logo and hero shop photo: the business's own (Google Business Profile, uploaded by owner). Note: the photo shows an "Opening soon" banner on the middle bay door.
+- Stock photos (Pexels License, free for commercial use, no attribution required), labelled "stock photo" on the page:
+  - `undercarriage.webp`: Artem Podrez, https://www.pexels.com/photo/8985601/
+  - `engine-hands.webp`: Anna Shvets, https://www.pexels.com/photo/4315573/
+  - `oil-change.webp`: Daniel Andraski, https://www.pexels.com/photo/13065694/
+- Rebuild crops with `python tools/build_images.py`.
 
 ## Go-live checklist (cPanel)
 1. **Remove** `<meta name="robots" content="noindex,nofollow">` from `index.html` (staging only).
