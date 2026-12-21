@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  const hero = document.querySelector('.hero');
+  const setHdr = () => { if (hero) document.documentElement.style.setProperty('--hdr', Math.round(hero.getBoundingClientRect().top + window.scrollY) + 'px'); };
+  setHdr(); window.addEventListener('resize', setHdr); window.addEventListener('load', setHdr);
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('main-nav');
   function closeMenu() { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
@@ -31,5 +34,11 @@
       status.textContent = error.message && error.message.length < 400 ? error.message : 'The form is unavailable. Your details are still here; please call (705) 259-2101.';
     } finally { submit.disabled = false; }
   });
+
+  // Hide the floating call button while the hero's own call button is visible (it would cover the shop photo).
+  const fab = document.querySelector('.floating-call'), heroCall = document.querySelector('.hero-actions .button');
+  if (fab && heroCall && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0 }).observe(heroCall);
+  }
   document.getElementById('year').textContent = String(new Date().getFullYear());
 })();

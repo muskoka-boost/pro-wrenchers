@@ -61,3 +61,41 @@
  nav a{font-size:15px}
 }
 @media(max-width:420px){.location-strip .wrap{font-size:10.5px}.location-strip span:first-child{max-width:150px}.trust-inner>p{font-size:12.5px}}
+
+/* ===== Hero v3: shop always in the first screen =====
+   Image: real photo with extended sky, 0.6 aspect, anchored to the bottom.
+   Every hero box is wider than 0.6, so cover only trims sky: whole building always visible.
+   Height = visible viewport minus strip+header (--hdr set by main.js). */
+.hero{display:block;min-height:0;height:calc(100vh - var(--hdr,127px));height:calc(100svh - var(--hdr,127px));min-height:480px;max-height:1000px;padding:0}
+.hero-photo{inset:0;left:0;right:0}
+.hero-photo img{object-fit:cover;object-position:50% 100%}
+.hero:after{background:linear-gradient(180deg,rgba(6,30,78,.62) 0%,rgba(6,30,78,.42) 35%,rgba(6,30,78,.12) 58%,rgba(6,30,78,0) 70%)}
+.hero-inner{height:100%}
+.hero-copy{max-width:600px;padding:clamp(26px,5.5svh,64px) 0 0}
+.hero h1{font-size:clamp(2.9rem,min(5.4vw,8.6svh),5.6rem);line-height:.98;margin:0 0 clamp(12px,2.2svh,22px);max-width:12ch;text-shadow:0 2px 24px rgba(3,18,50,.45)}
+.hero-copy>p{font-size:clamp(15px,min(1.25vw,2.1svh),18px);line-height:1.7;max-width:44ch;margin-bottom:clamp(16px,2.8svh,28px);color:#eef4ff;text-shadow:0 1px 12px rgba(3,18,50,.5)}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.hero-secondary{margin:0;font-size:14px;font-weight:600;text-shadow:0 1px 10px rgba(3,18,50,.6)}
+.hero-footnote{margin-top:clamp(16px,2.6svh,30px);font-size:12px;color:#e3ecff;border-top-color:rgba(255,255,255,.35)}
+@media(max-height:860px) and (min-width:801px){.hero-footnote{display:none}}
+@media(max-width:800px){
+ .hero{height:calc(100vh - var(--hdr,107px));height:calc(100svh - var(--hdr,107px));min-height:500px;max-height:none}
+ .hero:after{background:linear-gradient(180deg,rgba(6,30,78,.6) 0%,rgba(6,30,78,.38) 45%,rgba(6,30,78,.08) 66%,rgba(6,30,78,0) 76%)}
+ .hero-copy{padding:26px 0 0;max-width:none}
+ .hero h1{font-size:clamp(2.5rem,12.4vw,3.4rem);max-width:none;margin-bottom:12px}
+ .hero-copy>p{font-size:15px;line-height:1.6;max-width:36ch;margin-bottom:18px}
+ .hero-actions{gap:10px 18px}
+ .hero-footnote{display:none}
+}
+@media(max-width:800px) and (max-height:700px){.hero-copy>p{font-size:14px;line-height:1.5}.hero-copy{padding-top:18px}}
+.hero h1{max-width:none;white-space:normal}
+@media(min-width:801px){.hero{min-height:440px}.hero-copy{max-width:640px}.hero h1 span{white-space:nowrap}}
+@media(min-width:801px) and (max-height:700px){.hero h1{font-size:clamp(2.6rem,min(5vw,8.4svh),5rem)}.hero-copy>p{font-size:15px;line-height:1.6;max-width:50ch}}
+@media(min-width:1600px){.hero-actions{flex-direction:column;align-items:flex-start;gap:14px}}
+@media(min-width:801px) and (max-height:700px){.hero-copy{padding-top:20px}.hero-copy>p{max-width:600px;margin-bottom:16px}.hero h1{margin-bottom:10px}.hero-secondary{display:none}}
+@media(min-width:801px) and (max-height:620px){.hero-copy>p{display:none}.hero h1{margin-bottom:18px}}
+/* floating call: hidden while the hero call button is on screen */
+.floating-call{transition:opacity .2s ease-out,transform .2s ease-out}
+.floating-call.is-hidden{opacity:0;transform:translateY(14px);pointer-events:none}
+/* phones: hero hugs its content; building sits just under the button */
+@media(max-width:800px){.hero{height:auto;min-height:0;max-height:none}.hero-copy{padding-bottom:calc(30vw + 30px)}}
