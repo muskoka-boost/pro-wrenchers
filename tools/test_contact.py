@@ -115,7 +115,7 @@ class ContactTests(unittest.TestCase):
         (self.sandbox / 'config.php').unlink()
         status, _, body = self.request()
         self.assertEqual(status, 503)
-        self.assertIn('+17052592101', body)
+        self.assertIn('(705) 259-2101', body)
         self.assertFalse(json.loads(body)['ok'])
         self.assertEqual(CAPTURE, [])
 

@@ -21,10 +21,10 @@ function respond(int $status, bool $ok, string $message): void
     exit;
 }
 
-const UNAVAILABLE = 'Your request was not sent. Please call +17052592101 for a quote.';
+const UNAVAILABLE = 'Your request was not sent. Please call (705) 259-2101 for a quote.';
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
-    respond(405, false, 'Please use the contact form or call +17052592101.');
+    respond(405, false, 'Please use the contact form or call (705) 259-2101.');
 }
 
 $config = [];
@@ -92,7 +92,7 @@ if (count($times) >= $limit) {
     flock($rate, LOCK_UN);
     fclose($rate);
     header('Retry-After: 3600');
-    respond(429, false, 'Too many requests. Please call +17052592101 for a quote.');
+    respond(429, false, 'Too many requests. Please call (705) 259-2101 for a quote.');
 }
 $times[] = time();
 $rateData = json_encode($times);
@@ -132,4 +132,4 @@ if (!$sent) {
     respond(503, false, UNAVAILABLE);
 }
 // mail() true means accepted by the local transport, not inbox delivery.
-respond(200, true, 'Thank you. Your request has been submitted. Please call +17052592101 if you need immediate assistance.');
+respond(200, true, 'Thank you. Your request has been submitted. Please call (705) 259-2101 if you need immediate assistance.');
