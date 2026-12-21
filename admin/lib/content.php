@@ -156,14 +156,19 @@ final class BcmsContent
                 ];
             case 'img':
                 $el = $doc->els[$i];
+                // Only drop srcset/sizes/<source> alternates when the photo itself changes,
+                // so an alt-text-only edit keeps the responsive image sizes.
+                $srcChanged = $value['src'] !== self::readField($doc, $f)['src'];
+                $attrs = ['src' => $value['src'], 'alt' => $value['alt']];
+                if ($srcChanged) { $attrs['srcset'] = null; $attrs['sizes'] = null; }
                 if ($el['name'] === 'img') {
-                    return [$doc->openTagEdit($i, ['src' => $value['src'], 'alt' => $value['alt'], 'srcset' => null, 'sizes' => null])];
+                    return [$doc->openTagEdit($i, $attrs)];
                 }
                 $img = $doc->findDescendant($i, 'img');
                 if ($img === null) return [];
-                $edits = [$doc->openTagEdit($img, ['src' => $value['src'], 'alt' => $value['alt'], 'srcset' => null, 'sizes' => null])];
+                $edits = [$doc->openTagEdit($img, $attrs)];
                 // <picture>: drop <source> alternates so the new image is what shows everywhere
-                if ($value['src'] !== self::readField($doc, $f)['src']) {
+                if ($srcChanged) {
                     foreach ($doc->els as $j => $c) {
                         if ($c['name'] === 'source' && $c['parent'] === $i) $edits[] = [$c['start'], $c['end'], ''];
                     }
