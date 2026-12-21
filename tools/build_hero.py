@@ -12,7 +12,7 @@ from PIL import Image, ImageOps, ImageFilter
 S = Path('C:/Users/Milkshake/AppData/Local/hermes/profiles/great-britain/cache/scratch/pw-stock')
 D = Path('C:/Users/Milkshake/Projects/pro-wrenchers/assets/img')
 
-shop = ImageOps.exif_transpose(Image.open(S / 'shop-real.jpg')).convert('RGB')
+shop = ImageOps.exif_transpose(Image.open(S / 'shop-clean.jpg')).convert('RGB')
 W, H = shop.size                       # 4032 x 3024
 BOTTOM = 0.67                          # ground line is ~0.64
 band = shop.crop((0, 0, W, int(H * BOTTOM)))

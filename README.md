@@ -13,7 +13,7 @@ Static site + PHP contact form + Boost CMS client editor. Built by Muskoka Digit
 - Reviews: Shawn G. (full text) and Amaan C. (excerpt, labelled) quoted verbatim from Google.
 
 ## Photo credits
-- Logo and hero shop photo: the business's own (Google Business Profile, uploaded by owner). Note: the photo shows an "Opening soon" banner on the middle bay door.
+- Logo and hero shop photo: the business's own (Google Business Profile, uploaded by owner). The "Opening soon" banner on the middle bay door was removed by cloning the matching panels from the identical right-hand door (`tools/remove_banner.py`), then `tools/build_hero.py` builds the hero sizes.
 - Stock photos (Pexels License, free for commercial use, no attribution required), labelled "stock photo" on the page:
   - `undercarriage.webp`: Artem Podrez, https://www.pexels.com/photo/8985601/
   - `engine-hands.webp`: Anna Shvets, https://www.pexels.com/photo/4315573/
